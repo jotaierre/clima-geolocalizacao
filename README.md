@@ -1,96 +1,49 @@
-# 🌤️ Weather Now - Clima e Geolocalização Automática
+# 🌤️ Weather Now - Clima e Geolocalização Automática.
 
-![Versão](https://img.shields.io/badge/version-1.0.0-blue)
-![Status](https://img.shields.io/badge/status-concluido-brightgreen)
-![Linguagem](https://img.shields.io/badge/javascript-ES6+-yellow)
-
-O **Weather Now** é uma aplicação web de alta fidelidade visual e funcional, desenvolvida como projeto prático para a disciplina de **Programação para a Internet**. O foco do projeto é a integração de APIs modernas do navegador com serviços de terceiros para fornecer dados meteorológicos precisos com uma experiência de usuário (UX) de nível premium.
-
----
-
-## 🎯 Objetivo do Projeto
-
-Desenvolver uma aplicação funcional que demonstre o domínio de tecnologias front-end "Vanilla" (HTML, CSS e JavaScript puro) para a disciplina de **Programação para a Internet** (Fatec Itu - GTI), focando em:
-- 🌐 Integração assíncrona com APIs REST.
-- 🏗️ Manipulação avançada do DOM.
-- 📱 Experiência de usuário responsiva e acessível.
-- 💾 Persistência de dados em cache local.
+**Instituição:** Fatec Itu - Gestão de Tecnologia da Informação (GTI)  
+**Disciplina:** Programação para a Internet  
+**Orientador:** Prof. Me. Ricardo Roberto Leme  
+**Autores:** [Jair Cardoso do Nascimento](https://github.com/jotaierre) & Tiago Ferreira da Silva  
 
 ---
+
+![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
+![JS](https://img.shields.io/badge/JavaScript-ES6+-yellow)
+![Deploy](https://img.shields.io/badge/GitHub-Pages-blue)
+
+## 📝 Sobre o Projeto
+O **Weather Now** é uma aplicação web funcional focada em automação e consumo de dados em tempo real. O projeto demonstra a integração entre a **Geolocation API** nativa do navegador e a API externa **OpenWeatherMap**, proporcionando uma experiência de "Zero-Click UI", onde o usuário recebe informações climáticas locais imediatamente ao acessar o site.
 
 ## 🚀 Funcionalidades Principais
+* **📍 Geolocalização Automática:** Solicita permissão e detecta a posição do usuário no carregamento inicial (`window.onload`).
+* **🌡️ Clima em Tempo Real:** Exibição de temperatura, umidade, velocidade do vento e descrição das condições meteorológicas.
+* **🔍 Busca Manual com Validação:** Permite pesquisar outras cidades com tratamento de erros para campos vazios ou nomes inexistentes.
+* **⚠️ Sistema de Popups:** Substituição de alertas nativos por modais customizados, garantindo uma interface mais profissional e coesa.
+* **📱 Design Responsivo:** Layout centralizado e adaptável para Desktop e dispositivos móveis (Mobile-First).
 
-- **📍 Geolocalização em Tempo Real**: Ao iniciar, o app detecta automaticamente a posição do usuário para exibir o clima local sem cliques extras.
-- **🔍 Busca Preditiva com Validação**: Sistema de busca manual de cidades que valida campos vazios antes de processar a requisição.
-- **🌡️ Dashboards de Dados**: Exibição centralizada de temperatura, sensação térmica, umidade e velocidade do vento.
-- **🎨 UI Dinâmica (Theme Switching)**: O plano de fundo e as cores do card mudam automaticamente de acordo com as condições climáticas (Céu limpo, Chuva, Nuvens, Calor extremo).
-- **📜 Histórico de Consultas**: Persistência das últimas 5 cidades pesquisadas utilizando `localStorage`, permitindo a exclusão individual de itens.
-- **⚠️ Custom Modal System**: Substituição de alertas nativos do navegador por modais estilizados em *Glassmorphism* para melhor integração visual e gestão de foco.
+## 🛠️ Tecnologias Utilizadas
+| Ferramenta | Descrição |
+| :--- | :--- |
+| **HTML5** | Estruturação semântica da aplicação. |
+| **CSS3** | Estilização moderna, Flexbox e Responsividade. |
+| **JavaScript (ES6+)** | Lógica assíncrona, Fetch API e Geolocalização. |
+| **OpenWeatherMap** | API provedora dos dados climáticos. |
 
----
+## 🔧 Como Executar o Projeto
 
-## 🛠️ Tecnologias e Ferramentas
+1.  **Clonagem do Repositório:**
+    ```bash
+    git clone [https://github.com/jotaierre/clima-geolocalizacao.git](https://github.com/jotaierre/clima-geolocalizacao.git)
+    ```
+2.  **Configuração da API:**
+    * O projeto utiliza uma chave de API para acessar os dados. Certifique-se de que a variável `apiKey` no arquivo `script.js` contém uma chave válida do [OpenWeatherMap](https://openweathermap.org/).
+3.  **Acesso Local:**
+    * Basta abrir o arquivo `index.html` em qualquer navegador moderno.
+    * **Nota:** É necessário autorizar o compartilhamento de localização no navegador para que a função automática funcione corretamente.
 
-- **HTML5**: Estrutura semântica e acessível.
-- **CSS3 (Modern UI)**:
-  - **Glassmorphism**: Efeitos de desfoque e transparência.
-  - **Flexbox & Grid**: Layouts resilientes e centralização absoluta.
-  - **Responsive Design**: Estratégia Mobile-First (90% width no mobile, max 450px no desktop).
-- **JavaScript (ES6+)**:
-  - **Fetch API**: Consumo da API OpenWeatherMap.
-  - **Geolocation API**: Identificação de coordenadas do usuário.
-  - **Web Storage**: Gerenciamento de histórico local.
-- **OpenWeatherMap**: Provedor de dados climáticos globais.
-
----
-
-## 📐 Diretrizes de Design (UI/UX)
-
-O projeto foi refatorado sob a ótica de um especialista em design para garantir:
-1. **Hierarquia Visual**: Temperatura e ícones em destaque para leitura rápida.
-2. **Respiro Visual**: Card centralizado com sombras suaves para profundidade.
-3. **Feedback de Foco**: Após fechar um alerta de erro, o foco do teclado retorna automaticamente para o campo de busca, otimizando o fluxo de correção.
-
----
-
-## 🔧 Como Executar
-
-Siga os passos abaixo para rodar o projeto localmente:
-
-### 1. Clonar o Repositório
-```bash
-git clone https://github.com/seu-usuario/weather-now.git
-```
-
-### 2. Configurar a Chave de API (Obrigatório) 🔑
-> **IMPORTANTE:** Este projeto utiliza a API do OpenWeatherMap. Para que os dados climáticos carreguem, você **precisa** de uma chave de API válida.
-
-1. Acesse o site [OpenWeatherMap](https://openweathermap.org/).
-2. Crie uma conta gratuita e gere sua `API Key` na seção "My API Keys".
-3. Abra o arquivo `script.js` no seu editor de código.
-4. Localize a linha `const API_KEY = 'd3a2c3aa65de26f000161ef89c52fba0';` e certifique-se de que a chave está correta.
-
-### 3. Abrir o Projeto
-- Simplesmente abra o arquivo `index.html` diretamente em seu navegador favorito (Chrome, Edge, Firefox ou Safari).
-
----
-
-## 📁 Estrutura de Pastas
-
+## 📁 Estrutura de Arquivos
 ```text
-/
-├── index.html      # Documento principal e estrutura de modais
-├── style.css       # Estilização premium e media queries
-├── script.js      # Inteligência do app (API, Geo e Persistência)
-└── README.md       # Documentação técnica (este arquivo)
-```
-
----
-
-## 🎓 Créditos e Instituição
-
-Projeto acadêmico desenvolvido por:
-- **Autor**: [Seu Nome]
-- **Disciplina**: Programação para a Internet
-- **Instituição**: Fatec Itu - Gestão de Tecnologia da Informação (GTI)
-- **Data**: Abril de 2026
+├── index.html   # Estrutura e Modais
+├── style.css    # Estilização e Media Queries
+├── script.js    # Lógica, API e Geolocalização
+└── README.md    # Documentação (este arquivo)

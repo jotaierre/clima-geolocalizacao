@@ -1,5 +1,5 @@
 /* 
-    Weather App Premium Styling - UI/UX Specialist Edition
+    Weather App  
     Design: Glassmorphism / iOS 18 Aesthetics
     Color Theme: Ocean Blue Concept
 */
@@ -10,18 +10,18 @@
     --sky-blue: #5AC8FA;
     --anil-blue: #1C1C1E;
     --deep-blue: #0A0A0A;
-    
+
     /* Gradientes iOS */
     --bg-gradient-default: linear-gradient(145deg, #007AFF 0%, #00C6FF 100%);
     --bg-gradient-clear: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     --bg-gradient-clouds: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
     --bg-gradient-rain: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
-    
+
     /* Efeitos de Vidro (Glassmorphism) */
     --glass-bg: rgba(255, 255, 255, 0.12);
     --glass-border: rgba(255, 255, 255, 0.25);
     --glass-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
-    
+
     /* Tipografia */
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --text-white: #ffffff;
@@ -43,16 +43,28 @@ body {
     color: var(--text-white);
     display: flex;
     justify-content: center;
-    align-items: center; /* Centralização perfeita Vertical/Horizontal */
+    align-items: center;
+    /* Centralização perfeita Vertical/Horizontal */
     overflow-x: hidden;
     transition: background 1.5s ease;
 }
 
 /* Dinâmica de Backgrounds */
-body.bg-clear { background: var(--bg-gradient-clear); }
-body.bg-clouds { background: var(--bg-gradient-clouds); }
-body.bg-rain { background: var(--bg-gradient-rain); }
-body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+body.bg-clear {
+    background: var(--bg-gradient-clear);
+}
+
+body.bg-clouds {
+    background: var(--bg-gradient-clouds);
+}
+
+body.bg-rain {
+    background: var(--bg-gradient-rain);
+}
+
+body.bg-hot {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
 
 .app-wrapper {
     width: 100%;
@@ -63,8 +75,10 @@ body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
 
 /* Main Card - Design Responsivo Mobile-First */
 .main-card {
-    width: 92%; /* Mobile width */
-    max-width: 450px; /* Desktop width limit */
+    width: 92%;
+    /* Mobile width */
+    max-width: 450px;
+    /* Desktop width limit */
     background: var(--glass-bg);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
@@ -207,43 +221,64 @@ body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
 }
 
 @keyframes modalPop {
-    from { transform: scale(0.8); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
-.modal-icon {
-    font-size: 3.5rem;
+.modal-icon.error {
     color: #FF3B30;
-    margin-bottom: 20px;
 }
 
-#modal-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: white;
+.modal-icon.accent {
+    color: var(--primary-blue);
 }
 
-#modal-message {
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 30px;
-    line-height: 1.5;
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
 }
 
 .modal-btn {
-    background: white;
-    color: black;
     border: none;
-    padding: 14px 40px;
+    padding: 14px 25px;
     border-radius: 16px;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex: 1;
+}
+
+.modal-btn.primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.modal-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
 }
 
 .modal-btn:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+.modal-btn:active {
+    transform: scale(0.98);
+}
+
+.modal-btn.primary:hover {
+    box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3);
 }
 
 .location-header {
@@ -275,7 +310,7 @@ body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
 #weather-icon {
     width: 130px;
     height: 130px;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
 }
 
 .temperature {
@@ -386,11 +421,20 @@ body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
     background: #FF3B30;
 }
 
-.hidden { display: none !important; }
+.hidden {
+    display: none !important;
+}
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Animação Loading Geo */
@@ -399,8 +443,13 @@ body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
 }
 
 @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* Media Query para Telas Muito Pequenas */
@@ -408,6 +457,7 @@ body.bg-hot { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
     .temperature {
         font-size: 6rem;
     }
+
     .main-card {
         padding: 20px 15px;
     }

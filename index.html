@@ -11,10 +11,25 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="theme-default">
-    <!-- Modal de Alerta Customizado -->
+    <!-- Modal de Boas-vindas (Geolocalização) -->
+    <div id="welcome-modal" class="modal-overlay hidden">
+        <div class="modal-content glass welcome-card">
+            <div class="modal-icon accent">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h3>Bem-vindo ao Clima Agora</h3>
+            <p>Gostaria de ver o clima da sua localização atual automaticamente? Precisamos da sua permissão para acessar a geolocalização.</p>
+            <div class="modal-actions">
+                <button id="btn-allow-geo" class="modal-btn primary">Sim, permitir</button>
+                <button id="btn-deny-geo" class="modal-btn secondary">Não, prefiro buscar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Alerta Customizado (Erro) -->
     <div id="modal-overlay" class="modal-overlay hidden">
         <div class="modal-content glass error-modal">
-            <div class="modal-icon">
+            <div class="modal-icon error">
                 <i class="fa-solid fa-circle-exclamation"></i>
             </div>
             <h3 id="modal-title">Ops! Algo deu errado</h3>
