@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Clima Agora | Premium Weather</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter para legibilidade máxima -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones consistentes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="theme-default">
+    <!-- Modal de Alerta Customizado -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content glass error-modal">
+            <div class="modal-icon">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 id="modal-title">Ops! Algo deu errado</h3>
+            <p id="modal-message">Mensagem de erro aqui.</p>
+            <button id="modal-close-btn" class="modal-btn">Entendido</button>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        <div class="container glass main-card">
+            <header class="app-header">
+                <h1 class="brand-title">Clima Agora</h1>
+            </header>
+
+            <main class="app-content">
+                <!-- Seção de Busca Otimizada -->
+                <section class="search-section">
+                    <form id="weather-form" class="search-form">
+                        <div class="input-wrapper">
+                            <input type="text" id="city-input" placeholder="Buscar cidade..." autocomplete="off">
+                            <div class="action-group">
+                                <button type="button" id="geo-btn" class="icon-btn" title="Minha Localização">
+                                    <i class="fa-solid fa-location-arrow"></i>
+                                </button>
+                                <button type="submit" id="search-btn" class="submit-btn">Buscar</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Card de Resultado (Flexbox Layout) -->
+                <section id="weather-result" class="weather-info hidden">
+                    <div class="weather-main">
+                        <div class="location-header">
+                            <h2 id="res-city-name">--</h2>
+                            <span id="res-country" class="badge">--</span>
+                        </div>
+                        
+                        <div class="hero-stats">
+                            <img id="weather-icon" src="" alt="Clima">
+                            <div class="temperature">
+                                <span id="res-temp">0</span><span class="unit">°</span>
+                            </div>
+                        </div>
+                        
+                        <p id="res-description" class="condition-text">Carregando...</p>
+                        
+                        <!-- Grid de Detalhes -->
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <i class="fa-solid fa-temperature-low"></i>
+                                <span class="label">Sensação</span>
+                                <strong id="res-feels-like">0°</strong>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa-solid fa-droplet"></i>
+                                <span class="label">Umidade</span>
+                                <strong id="res-humidity">0%</strong>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa-solid fa-wind"></i>
+                                <span class="label">Vento</span>
+                                <strong id="res-wind">0 km/h</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Histórico Minimalista -->
+                <section class="history-section">
+                    <h3 class="section-subtitle">Recentes</h3>
+                    <div class="history-list-container">
+                        <table class="history-table">
+                            <tbody id="history-body">
+                                <!-- Dinâmico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
