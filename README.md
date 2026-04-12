@@ -12,14 +12,13 @@
 ![Deploy](https://img.shields.io/badge/GitHub-Pages-blue)
 
 ## 📝 Sobre o Projeto
-O **Weather Now** é uma aplicação web funcional focada em automação e consumo de dados em tempo real. O projeto demonstra a integração entre a **Geolocation API** nativa do navegador e a API externa **OpenWeatherMap**, proporcionando uma experiência de "Zero-Click UI", onde o usuário recebe informações climáticas locais imediatamente ao acessar o site.
+O **Weather Now** é uma aplicação web funcional focada em automação e consumo de dados em tempo real. O projeto demonstra a integração entre a **Geolocation API** nativa do navegador e a API externa **OpenWeatherMap**, onde o usuário recebe informações climáticas locais imediatamente ao acessar o site.
 
 ## 🚀 Funcionalidades Principais
 * **📍 Geolocalização Automática:** Solicita permissão e detecta a posição do usuário no carregamento inicial (`window.onload`).
 * **🌡️ Clima em Tempo Real:** Exibição de temperatura, umidade, velocidade do vento e descrição das condições meteorológicas.
 * **🔍 Busca Manual com Validação:** Permite pesquisar outras cidades com tratamento de erros para campos vazios ou nomes inexistentes.
 * **⚠️ Sistema de Popups:** Substituição de alertas nativos por modais customizados, garantindo uma interface mais profissional e coesa.
-* **📱 Design Responsivo:** Layout centralizado e adaptável para Desktop e dispositivos móveis (Mobile-First).
 
 ## 🛠️ Tecnologias Utilizadas
 | Ferramenta | Descrição |
