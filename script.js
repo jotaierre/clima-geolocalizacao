@@ -1,7 +1,6 @@
 /**
  * @file script.js
  * @description Lógica premium para o site de clima com Geolocalização e Glassmorphism.
- 
  */
 
 const API_KEY = 'd3a2c3aa65de26f000161ef89c52fba0'; // Nota: Em produção, use variáveis de ambiente.
